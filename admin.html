@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>JoodKids • لوحة التحكم</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="row">
+        <div class="brand">
+          <div class="logo">JK</div>
+          <div>
+            <h1>لوحة التحكم</h1>
+            <div class="small">إضافة/تعديل/حذف + استيراد/تصدير CSV</div>
+          </div>
+        </div>
+        <div class="controls">
+          <a href="./index.html" class="badge" style="text-decoration:none">عودة للمتجر</a>
+          <span id="status" class="badge">—</span>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <span class="badge">الحساب: <b id="who">—</b></span>
+        <button id="login" class="btn">تسجيل دخول Google</button>
+        <button id="logout" class="btn2">تسجيل خروج</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:40px">
+    <div id="lock" class="notice" style="margin-top:12px">
+      يجب تسجيل الدخول بحساب الأدمن. إذا لم تظهر اللوحة بعد تسجيل الدخول، تأكد أن UID مطابق للأدمن.
+    </div>
+
+    <div id="panel" style="display:none;margin-top:12px">
+      <div class="card" style="padding:12px">
+        <div class="row">
+          <h2 id="formTitle" style="margin:0;font-size:16px">إضافة منتج</h2>
+          <span class="muted">Collection: products</span>
+        </div>
+        <div class="row" style="margin-top:10px">
+          <input id="pName" placeholder="اسم المنتج*" style="flex:1;min-width:160px" />
+          <input id="pModel" placeholder="الموديل*" style="flex:1;min-width:160px" />
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="pCategory" placeholder="القسم (اختياري)" style="flex:1;min-width:160px" />
+          <input id="pPriceRetail" placeholder="سعر البيع*" inputmode="decimal" style="flex:1;min-width:160px" />
+        </div>
+        <div class="row" style="margin-top:8px">
+          <input id="pImageUrl" placeholder="رابط صورة (اختياري)" style="flex:1;min-width:240px" />
+          <input id="pImageFile" type="file" accept="image/*" style="flex:1;min-width:240px" />
+        </div>
+
+        <div class="row" style="margin-top:10px">
+          <button id="cancel" class="btn2">إلغاء</button>
+          <button id="save" class="btn">حفظ</button>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:12px">
+        <div class="badge">تصدير/استيراد</div>
+        <button id="exportCsv" class="btn2">تصدير CSV</button>
+        <label class="btn2" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+          استيراد CSV
+          <input id="importCsv" type="file" accept=".csv" style="display:none" />
+        </label>
+      </div>
+
+      <div class="card" style="margin-top:12px;padding:12px">
+        <div class="row">
+          <h2 style="margin:0;font-size:16px">المنتجات</h2>
+          <span class="muted">اضغط تعديل لتحميل البيانات أعلى</span>
+        </div>
+        <div style="overflow:auto;margin-top:10px">
+          <table class="table">
+            <thead>
+              <tr>
+                <th>الاسم</th>
+                <th>الموديل</th>
+                <th>القسم</th>
+                <th>السعر</th>
+                <th>إجراءات</th>
+              </tr>
+            </thead>
+            <tbody id="tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="notice" style="margin-top:12px">
+        إذا لم يشتغل رفع الصور: استخدم "رابط صورة" أو عدّل storageBucket في firebase-config.js إلى {projectId}.appspot.com
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+  <script type="module" src="./admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>JoodKids • متجر</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="topbar">
+    <div class="container">
+      <div class="row">
+        <div class="brand">
+          <div class="logo">JK</div>
+          <div>
+            <h1>JoodKids</h1>
+            <div class="small">متجر بسيط • سريع • مناسب للموبايل</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <span id="status" class="badge">جاهز</span>
+          <a id="adminLink" href="./admin.html" class="badge" style="display:none;text-decoration:none">لوحة التحكم</a>
+        </div>
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <input id="search" placeholder="ابحث بالاسم أو الموديل..." style="flex:1;min-width:170px" />
+        <select id="category" style="min-width:150px">
+          <option value="all">كل الأقسام</option>
+        </select>
+        <span class="badge">السلة: <b id="cartCount">0</b></span>
+      </div>
+    </div>
+  </div>
+
+  <div class="container" style="padding-bottom:92px">
+    <div id="grid" class="grid"></div>
+  </div>
+
+  <div class="footerbar">
+    <div class="container">
+      <button id="openCart" class="cartbtn">
+        <span>سلة المشتريات</span>
+        <span><b id="cartBtnCount">0</b> • <span id="cartTotal">0 ج</span></span>
+      </button>
+    </div>
+  </div>
+
+  <div id="drawer" class="drawer">
+    <div id="backdrop" class="backdrop"></div>
+    <div class="panel">
+      <div class="row">
+        <h2>السلة</h2>
+        <button id="closeCart" class="btn2">إغلاق</button>
+      </div>
+
+      <div id="cartItems"></div>
+
+      <div class="hr"></div>
+
+      <div class="notice">
+        ✅ عند إتمام الطلب سيتم:
+        <ul style="margin:8px 0 0;padding:0 18px">
+          <li>حفظ الطلب في Firestore (Collection: orders)</li>
+          <li>فتح واتساب برسالة جاهزة للطلب</li>
+        </ul>
+      </div>
+
+      <div class="hr"></div>
+
+      <div class="row">
+        <input id="cName" placeholder="اسم العميل*" style="flex:1;min-width:160px" />
+        <input id="cPhone" placeholder="هاتف العميل*" style="flex:1;min-width:160px" />
+      </div>
+      <textarea id="cAddress" placeholder="العنوان (اختياري)" style="width:100%;margin-top:8px" rows="2"></textarea>
+      <textarea id="cNotes" placeholder="ملاحظات (اختياري)" style="width:100%;margin-top:8px" rows="2"></textarea>
+
+      <div class="row" style="margin-top:8px">
+        <input id="whNumber" placeholder="رقم واتساب الاستلام (مثال: 201155590838)" style="flex:1;min-width:220px" />
+      </div>
+
+      <div class="row" style="margin-top:10px">
+        <button id="clearCart" class="btn2" style="border-color: rgba(255,107,107,.35)">تفريغ السلة</button>
+        <button id="checkout" class="btn">إتمام الطلب وإرسال واتساب</button>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
